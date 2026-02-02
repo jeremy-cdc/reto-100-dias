@@ -12,6 +12,6 @@
         "vite": "5.0.0"
     },
     "dependencies": {
-        "pdfjs-dist": "4.7.76"
+        "pdfjs-dist": "4.10.38"
     }
 }
