@@ -1,3 +1,154 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.destination-popup .leaflet-popup-content-wrapper {
+    padding: 0;
+    overflow: visible;
+    border-radius: 18px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.destination-popup .leaflet-popup-content {
+    width: auto !important;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.destination-popup .leaflet-popup-tip {
+    background: #fff;
+}
+
+.destination-popup .leaflet-popup-close-button {
+    z-index: 1;
+    top: 8px !important;
+    right: 8px !important;
+    display: grid !important;
+    width: 28px !important;
+    height: 28px !important;
+    place-items: center;
+    border-radius: 9999px;
+    background: rgb(15 23 42 / 55%);
+    color: #fff !important;
+    font: 20px/1 Arial, sans-serif !important;
+}
+
+.destination-popup .leaflet-popup-close-button:hover {
+    background: rgb(15 23 42 / 80%);
+    color: #fff !important;
+}
+
+.destination-marker-icon {
+    filter: drop-shadow(0 2px 3px rgb(15 23 42 / 28%));
+}
+
+.santa-marker-icon {
+    filter: drop-shadow(0 3px 5px rgb(15 23 42 / 30%));
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+    -webkit-transition: -webkit-transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+    transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+}
+
+.map-snowfall {
+    position: absolute;
+    z-index: 550;
+    overflow: hidden;
+    pointer-events: none;
+    inset: 0;
+}
+
+.map-snowflake {
+    position: absolute;
+    top: -24px;
+    color: #fff;
+    text-shadow: 0 1px 4px rgb(15 23 42 / 80%), 0 0 12px rgb(255 255 255 / 90%);
+    animation: map-snowfall 16s linear infinite;
+    will-change: transform;
+}
+
+.santa-status-panel {
+    animation: santa-status-enter 280ms ease-out both;
+}
+
+.destination-popup {
+    animation: destination-popup-enter 200ms ease-out both;
+}
+
+.leaflet-overlay-pane path[stroke-dasharray] {
+    animation: santa-route-flow 1.8s linear infinite;
+}
+
+.creator-credit {
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.leaflet-container .creator-credit {
+    color: #fff;
+}
+
+.creator-credit:hover {
+    transform: translateY(-2px);
+    border-color: rgb(236 72 153 / 55%);
+    box-shadow: 0 14px 28px rgb(15 23 42 / 30%);
+}
+
+@keyframes map-snowfall {
+    to {
+        transform: translate3d(18px, calc(100vh + 48px), 0) rotate(180deg);
+    }
+}
+
+@keyframes santa-status-enter {
+    from {
+        opacity: 0;
+        translate: 0 -8px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes destination-popup-enter {
+    from {
+        opacity: 0;
+        scale: 0.97;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes santa-route-flow {
+    to {
+        stroke-dashoffset: -20;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .destination-marker-icon,
+    .santa-marker-icon,
+    .map-snowflake,
+    .santa-status-panel,
+    .destination-popup,
+    .leaflet-overlay-pane path[stroke-dasharray],
+    .creator-credit {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .leaflet-zoom-anim .leaflet-zoom-animated {
+        -webkit-transition-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
+
+    .creator-credit:hover {
+        transform: none;
+    }
+}
